@@ -17,13 +17,6 @@ export function retirerDuPanier(panier: LignePanier[], idProduit: number): Ligne
   return panier.filter((ligne) => ligne.produit.id !== idProduit);
 }
 
-export function nombreArticles(panier: LignePanier[]): number {
-  return panier.reduce((somme, ligne) => somme + ligne.quantite, 0);
-}
-
-export function totalPanier(panier: LignePanier[]): number {
-  return panier.reduce((somme, ligne) => somme + ligne.produit.prix * ligne.quantite, 0);
-}
 export function changerQuantite(panier: LignePanier[], idProduit: number, ecart: number): LignePanier[] {
   return panier
     .map((ligne) =>
@@ -32,8 +25,16 @@ export function changerQuantite(panier: LignePanier[], idProduit: number, ecart:
         : ligne
     )
     .filter((ligne) => ligne.quantite > 0);
-  
 }
+
+export function nombreArticles(panier: LignePanier[]): number {
+  return panier.reduce((somme, ligne) => somme + ligne.quantite, 0);
+}
+
+export function totalPanier(panier: LignePanier[]): number {
+  return panier.reduce((somme, ligne) => somme + ligne.produit.prix * ligne.quantite, 0);
+}
+
 export const CODE_PROMO = "TERANGA10";
 export const TAUX_REMISE = 0.1;
 export const SEUIL_LIVRAISON_OFFERTE = 30000;

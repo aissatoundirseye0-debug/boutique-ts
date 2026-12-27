@@ -1,9 +1,12 @@
 import type { LignePanier, Produit, Tri } from "./types.ts";
+
 const formateur = new Intl.NumberFormat("fr-SN", { style: "currency", currency: "XOF" });
 
 export function formatPrix(montant: number): string {
   return formateur.format(montant);
-}export function trierProduits(produits: Produit[], tri: Tri): Produit[] {
+}
+
+export function trierProduits(produits: Produit[], tri: Tri): Produit[] {
   switch (tri) {
     case "aucun":
       return produits;
@@ -19,6 +22,7 @@ export function formatPrix(montant: number): string {
 export function estTri(valeur: string): valeur is Tri {
   return ["aucun", "prix-croissant", "prix-decroissant", "nom"].includes(valeur);
 }
+
 export function panierVersTexte(panier: LignePanier[]): string {
   return JSON.stringify(panier.map((l) => ({ id: l.produit.id, quantite: l.quantite })));
 }
